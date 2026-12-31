@@ -33,6 +33,7 @@ public class Main extends Activity{
   });
   if(Build.VERSION.SDK_INT>=33)requestPermissions(new String[]{"android.permission.CAMERA","android.permission.POST_NOTIFICATIONS"},0);else requestPermissions(new String[]{"android.permission.CAMERA"},0);
   keep(getIntent());w.loadUrl("https://app.local/index.html");
+  Updater.check(this);
  }
  void keep(Intent i){if(Intent.ACTION_SEND.equals(i.getAction())){Uri u=i.getParcelableExtra(Intent.EXTRA_STREAM);if(u!=null&&"content".equals(u.getScheme()))shared=u;}}
  void take(){if(shared!=null)w.evaluateJavascript("takeShared()",null);}
